@@ -3,6 +3,10 @@ Skill: git-manager
 Description: Automated Git synchronization using OpenSpec-driven commit messages and ENV-based authentication.
 Goal
 
+Basic Instruction
+Get current git repo/user by running:
+git remote get-url origin
+
 To maintain a clean, updated repository state by automating the fetch-commit-push cycle with context-aware metadata.
 Workflow
 1. Sync State
@@ -42,8 +46,11 @@ Priority B: Automated Fallback
 4. Authenticated Push Logic
 
     Check Auth: Identify if the GITHUB_API_KEY environment variable is available.
+    owner=$(git remote get-url origin|awk -F'/' { print $4}
+    ewner=$(git remote get-url origin|awk -F'/' { print $4}
+    repo=$(git remote get-url origin|awk -F'/' { print $NF}
 
-    Authenticated Execution: * If GITHUB_API_KEY exists: * Extract the remote URL (e.g., github.com/owner/repo). * Execute: git push https://$GITHUB_API_KEY@github.com/<owner>/<repo>.git
+    Authenticated Execution: * If GITHUB_API_KEY exists: * Extract the remote URL (e.g., github.com/owner/repo). * Execute: git push https://$GITHUB_API_KEY@github.com/$owner/$repo
 
     Standard Execution: * If no key exists: git push
 
